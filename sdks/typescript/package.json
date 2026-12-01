@@ -123,8 +123,8 @@
     "@types/express": ">=4.17.25",
     "expo-secure-store": ">=13.0.2",
     "express": ">=4.22.2",
-    "hono": ">=4.12.25",
-    "next": ">=16.2.9",
+    "hono": ">=4.13.16",
+    "next": ">=16.4.5",
     "react": ">=18.0.0"
   },
   "peerDependenciesMeta": {
@@ -149,16 +149,16 @@
     "@types/express": "5.0.6",
     "@types/node": "25.9.1",
     "@types/react": "19.2.14",
-    "@vitest/coverage-v8": "4.1.6",
+    "@vitest/coverage-v8": "4.1.12",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "hono": "4.12.25",
-    "next": "16.2.6",
+    "hono": "4.13.16",
+    "next": "16.4.5",
     "openapi-typescript": "7.13.0",
-    "tsup": "8.5.1",
-    "tsx": "4.21.0",
+    "tsup": "9.0.0",
+    "tsx": "4.22.0",
     "typescript": "5.9.3",
-    "vitest": "4.1.6"
+    "vitest": "4.1.12"
   },
   "scripts": {
     "build": "tsup",
