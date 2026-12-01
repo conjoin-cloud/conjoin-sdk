@@ -3,6 +3,8 @@ packages:
   - 'spec'
 
 minimumReleaseAge: 5760
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
 
 overrides:
   '@expo/fingerprint@0.22.0>minimatch': 11.0.8
