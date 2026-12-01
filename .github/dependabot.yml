@@ -1,7 +1,10 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/"
+    directories:
+      - "/"
+      - "/sdks/typescript*"
+      - "/spec"
     schedule:
       interval: "monthly"
     cooldown:
