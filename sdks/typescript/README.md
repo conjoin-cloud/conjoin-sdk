@@ -19,9 +19,9 @@ yarn add @conjoin-cloud/sdk
 
 Install peer dependencies for the entry points you import:
 
-- Install `next` `>=16.2.6` when you import `@conjoin-cloud/sdk/next`.
-- Install `express` `>=4.0.0` and `@types/express` `>=4.0.0` when you import `@conjoin-cloud/sdk/express`.
-- Install `hono` `>=4.12.19` when you import `@conjoin-cloud/sdk/hono`.
+- Install `next` `>=16.4.5` when you import `@conjoin-cloud/sdk/next`.
+- Install `express` `>=4.22.2` and `@types/express` `>=4.17.25` when you import `@conjoin-cloud/sdk/express`.
+- Install `hono` `>=4.13.16` when you import `@conjoin-cloud/sdk/hono`.
 
 ## Quick Start
 

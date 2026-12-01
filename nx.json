@@ -66,6 +66,7 @@
       "cache": false
     },
     "test": {
+      "dependsOn": ["^build"],
       "cache": true
     },
     "test:integration": {

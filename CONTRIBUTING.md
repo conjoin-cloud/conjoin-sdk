@@ -8,7 +8,7 @@ This project follows the [Contributor Covenant Code of Conduct](./CODE_OF_CONDUC
 
 ## Prerequisites
 
-- **Node.js** 20 or later
+- Use a Node.js version that matches the `engines.node` range in the root `package.json`.
 - **pnpm** 10.x (installed via corepack: `corepack enable`)
 - **Python** 3.10 or later
 - **Git**
