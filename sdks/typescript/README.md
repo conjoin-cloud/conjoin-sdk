@@ -272,6 +272,8 @@ The issuer is `https://{auth domain}/v1/auth/client`, and its keys are at `{issu
 
 ## Next.js App Router
 
+The Next.js adapter requires Next.js 16.4.5 or later.
+
 Read authenticated state in route handlers:
 
 ```ts
@@ -339,6 +341,8 @@ app.get('/me', requireAuth, (req, res) => {
 `getAuth(req)` returns `VerifiedToken | null`. `requireAuth` returns `401` when authentication is missing.
 
 ## Hono
+
+The Hono adapter requires Hono 4.13.16 or later.
 
 ```ts
 import { Hono } from 'hono'
