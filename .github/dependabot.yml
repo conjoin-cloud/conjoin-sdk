@@ -6,11 +6,11 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 4
+    open-pull-requests-limit: 0
     groups:
-      production:
-        dependency-type: "production"
-      dev-dependencies:
-        dependency-type: "development"
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message:
       prefix: "deps"
       prefix-development: "deps(dev)"
@@ -21,5 +21,46 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 4
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     commit-message:
       prefix: "ci"
+
+  - package-ecosystem: "pip"
+    directory: "/sdks/python"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 4
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "gomod"
+    directory: "/sdks/go"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 4
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: "composer"
+    directory: "/sdks/php"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 4
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]

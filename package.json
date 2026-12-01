@@ -2,7 +2,7 @@
   "name": "conjoin-sdk",
   "private": true,
   "license": "MIT",
-  "packageManager": "pnpm@10.6.3",
+  "packageManager": "pnpm@10.34.9",
   "engines": {
     "node": ">=22.0.0"
   },
@@ -14,7 +14,7 @@
     "generate": "nx run-many -t generate"
   },
   "devDependencies": {
-    "@nx/js": "22.7.1",
-    "nx": "22.7.1"
+    "@nx/js": "24.0.7",
+    "nx": "24.0.7"
   }
 }
