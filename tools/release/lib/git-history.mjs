@@ -24,7 +24,7 @@ const MAX_SUBJECT_LENGTH = 200
 
 const MARKDOWN_METACHARACTERS = /[\\`*_{}[\]()#+.!<>|~]/g
 
-const TAG_REFERENCE = /^[\w./-]+$/
+const TAG_REFERENCE = /^[\w./@-]+$/
 
 const SECTIONS = [
   { key: 'feat', title: 'Features' },
