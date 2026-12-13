@@ -7,9 +7,9 @@
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "scripts": {
-    "build": "nx run-many -t build",
-    "test": "nx run-many -t test",
-    "lint": "nx run-many -t lint",
+    "build": "node scripts/workspace-task.mjs nx run-many -t build",
+    "test": "node scripts/workspace-task.mjs nx run-many -t test",
+    "lint": "node scripts/workspace-task.mjs nx run-many -t lint",
     "format": "nx run-many -t format",
     "generate": "nx run-many -t generate"
   },
