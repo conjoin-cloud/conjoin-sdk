@@ -25,16 +25,11 @@ type CreateMultisendResponseSMS struct {
 	Messages           []CreateMultisendResponseSMSMessagesItem `json:"messages"`
 }
 
-type CreateMultisendResponseEmailMessagesItem struct {
-	Email  string `json:"email"`
-	Status string `json:"status"`
-}
-
 type CreateMultisendResponseEmail struct {
-	MessageBroadcastID string                                     `json:"message_broadcast_id"`
-	RequestID          string                                     `json:"request_id"`
-	Status             string                                     `json:"status"`
-	Messages           []CreateMultisendResponseEmailMessagesItem `json:"messages"`
+	MessageBroadcastID string                          `json:"message_broadcast_id"`
+	RequestID          string                          `json:"request_id"`
+	Status             string                          `json:"status"`
+	Messages           []SendEmailResponseMessagesItem `json:"messages"`
 }
 
 type CreateMultisendResponse struct {

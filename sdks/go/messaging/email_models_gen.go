@@ -68,7 +68,17 @@ type SendEmailRequest struct {
 	AcceptsReplies      *bool                                                        `json:"accepts_replies,omitzero"`
 }
 
-type SendEmailResponse = ListEmailMessagesItem
+type SendEmailResponseMessagesItem struct {
+	Email  string `json:"email"`
+	Status string `json:"status"`
+}
+
+type SendEmailResponse struct {
+	RequestID      string                          `json:"request_id"`
+	ConversationID *string                         `json:"conversation_id,omitzero"`
+	Status         *string                         `json:"status,omitzero"`
+	Messages       []SendEmailResponseMessagesItem `json:"messages"`
+}
 
 type ListEmailMessagesCountQuery = ListEmailMessagesQuery
 

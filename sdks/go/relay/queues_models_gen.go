@@ -12,6 +12,11 @@ type ReadQueueDefinitionsItem struct {
 	LiveMode                   bool                                `json:"live_mode"`
 	Name                       string                              `json:"name"`
 	TargetURL                  string                              `json:"target_url"`
+	DeliveryBatchSize          *int64                              `json:"delivery_batch_size,omitzero"`
+	DeliveryBatchWaitMs        *int64                              `json:"delivery_batch_wait_ms,omitzero"`
+	SharedRateLimitQueueID     conjoin.Nullable[string]            `json:"shared_rate_limit_queue_id,omitzero"`
+	SharedRateReservePercent   *int64                              `json:"shared_rate_reserve_percent,omitzero"`
+	RespectRetryAfter          *bool                               `json:"respect_retry_after,omitzero"`
 	RateLimitPerMinute         conjoin.Nullable[float64]           `json:"rate_limit_per_minute,omitzero"`
 	MaxRetries                 *float64                            `json:"max_retries,omitzero"`
 	RetryBackoffStrategy       conjoin.Nullable[string]            `json:"retry_backoff_strategy,omitzero"`
@@ -46,6 +51,11 @@ type CreateQueueDefinitionRequest struct {
 	Name                       string                                                          `json:"name"`
 	ReferenceID                *string                                                         `json:"reference_id,omitzero"`
 	TargetURL                  string                                                          `json:"target_url"`
+	DeliveryBatchSize          *int64                                                          `json:"delivery_batch_size,omitzero"`
+	DeliveryBatchWaitMs        *int64                                                          `json:"delivery_batch_wait_ms,omitzero"`
+	SharedRateLimitQueueID     conjoin.Nullable[string]                                        `json:"shared_rate_limit_queue_id,omitzero"`
+	SharedRateReservePercent   *int64                                                          `json:"shared_rate_reserve_percent,omitzero"`
+	RespectRetryAfter          *bool                                                           `json:"respect_retry_after,omitzero"`
 	RateLimitPerMinute         *int64                                                          `json:"rate_limit_per_minute,omitzero"`
 	MaxRetries                 *int64                                                          `json:"max_retries,omitzero"`
 	RetryBackoffStrategy       *string                                                         `json:"retry_backoff_strategy,omitzero"`
@@ -155,6 +165,11 @@ type ReadQueueDefinitionsCountResponse = ReadBroadcastChannelsCountResponse
 type UpdateQueueDefinitionRequest struct {
 	Name                       *string                                                         `json:"name,omitzero"`
 	TargetURL                  *string                                                         `json:"target_url,omitzero"`
+	DeliveryBatchSize          *int64                                                          `json:"delivery_batch_size,omitzero"`
+	DeliveryBatchWaitMs        *int64                                                          `json:"delivery_batch_wait_ms,omitzero"`
+	SharedRateLimitQueueID     conjoin.Nullable[string]                                        `json:"shared_rate_limit_queue_id,omitzero"`
+	SharedRateReservePercent   *int64                                                          `json:"shared_rate_reserve_percent,omitzero"`
+	RespectRetryAfter          *bool                                                           `json:"respect_retry_after,omitzero"`
 	RateLimitPerMinute         conjoin.Nullable[int64]                                         `json:"rate_limit_per_minute,omitzero"`
 	MaxRetries                 *int64                                                          `json:"max_retries,omitzero"`
 	RetryBackoffStrategy       *string                                                         `json:"retry_backoff_strategy,omitzero"`
