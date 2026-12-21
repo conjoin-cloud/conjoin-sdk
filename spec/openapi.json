@@ -218487,147 +218487,37 @@
                     "data": {
                       "type": "object",
                       "properties": {
-                        "message_id": {
+                        "request_id": {
                           "type": "string"
-                        },
-                        "profile_id": {
-                          "type": "string"
-                        },
-                        "conjoin_account_id": {
-                          "type": "string"
-                        },
-                        "conjoin_project_id": {
-                          "type": "string"
-                        },
-                        "live_mode": {
-                          "type": "boolean"
-                        },
-                        "reference_id": {
-                          "oneOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
                         },
                         "conversation_id": {
-                          "oneOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "parent_message_id": {
-                          "oneOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "type": {
                           "type": "string"
-                        },
-                        "from": {
-                          "type": "string"
-                        },
-                        "subject": {
-                          "type": "string"
-                        },
-                        "body": {
-                          "type": "string"
-                        },
-                        "cc": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "bcc": {
-                          "type": "array",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "reply_to": {
-                          "oneOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "attachments": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "additionalProperties": {}
-                          }
-                        },
-                        "tracking": {
-                          "type": "object",
-                          "additionalProperties": {}
-                        },
-                        "send_at": {
-                          "oneOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
-                        },
-                        "sent_at": {
-                          "type": "string"
-                        },
-                        "accepts_replies": {
-                          "type": "boolean"
                         },
                         "status": {
                           "type": "string"
                         },
-                        "date_created": {
-                          "type": "string"
-                        },
-                        "date_updated": {
-                          "type": "string"
-                        },
-                        "date_deleted": {
-                          "oneOf": [
-                            {
-                              "type": "string"
+                        "messages": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "email": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string"
+                              }
                             },
-                            {
-                              "type": "null"
-                            }
-                          ]
+                            "required": [
+                              "email",
+                              "status"
+                            ]
+                          }
                         }
                       },
                       "required": [
-                        "message_id",
-                        "profile_id",
-                        "conjoin_account_id",
-                        "conjoin_project_id",
-                        "live_mode",
-                        "type",
-                        "from",
-                        "subject",
-                        "body",
-                        "sent_at",
-                        "accepts_replies",
-                        "status",
-                        "date_created",
-                        "date_updated"
+                        "request_id",
+                        "messages"
                       ]
                     }
                   }
@@ -218959,7 +218849,7 @@
                       ]
                     },
                     "minLength": 0,
-                    "maxItems": 100
+                    "maxItems": 1000
                   },
                   "default_placeholders": {
                     "type": "object",
@@ -218999,7 +218889,7 @@
                       "example": "user@example.com"
                     },
                     "minLength": 1,
-                    "maxItems": 100
+                    "maxItems": 1000
                   },
                   "bcc": {
                     "type": "array",
@@ -219010,7 +218900,7 @@
                       "example": "user@example.com"
                     },
                     "minLength": 1,
-                    "maxItems": 100
+                    "maxItems": 1000
                   },
                   "attachments": {
                     "type": "array",
@@ -273862,6 +273752,37 @@
                           "target_url": {
                             "type": "string"
                           },
+                          "delivery_batch_size": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100
+                          },
+                          "delivery_batch_wait_ms": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 60000
+                          },
+                          "shared_rate_limit_queue_id": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 48,
+                                "example": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "shared_rate_reserve_percent": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 99
+                          },
+                          "respect_retry_after": {
+                            "type": "boolean"
+                          },
                           "rate_limit_per_minute": {
                             "oneOf": [
                               {
@@ -274392,6 +274313,37 @@
                         "target_url": {
                           "type": "string"
                         },
+                        "delivery_batch_size": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "delivery_batch_wait_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 60000
+                        },
+                        "shared_rate_limit_queue_id": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 48,
+                              "example": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "shared_rate_reserve_percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "respect_retry_after": {
+                          "type": "boolean"
+                        },
                         "rate_limit_per_minute": {
                           "oneOf": [
                             {
@@ -274858,6 +274810,37 @@
                     "format": "uri",
                     "maxLength": 2048,
                     "example": "https://example.com"
+                  },
+                  "delivery_batch_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "delivery_batch_wait_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "shared_rate_limit_queue_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48,
+                        "example": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "shared_rate_reserve_percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                  },
+                  "respect_retry_after": {
+                    "type": "boolean"
                   },
                   "rate_limit_per_minute": {
                     "type": "integer",
@@ -276943,6 +276926,37 @@
                         "target_url": {
                           "type": "string"
                         },
+                        "delivery_batch_size": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "delivery_batch_wait_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 60000
+                        },
+                        "shared_rate_limit_queue_id": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 48,
+                              "example": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "shared_rate_reserve_percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "respect_retry_after": {
+                          "type": "boolean"
+                        },
                         "rate_limit_per_minute": {
                           "oneOf": [
                             {
@@ -277315,6 +277329,37 @@
                     "format": "uri",
                     "maxLength": 2048,
                     "example": "https://example.com"
+                  },
+                  "delivery_batch_size": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  },
+                  "delivery_batch_wait_ms": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60000
+                  },
+                  "shared_rate_limit_queue_id": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 48,
+                        "example": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "shared_rate_reserve_percent": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 99
+                  },
+                  "respect_retry_after": {
+                    "type": "boolean"
                   },
                   "rate_limit_per_minute": {
                     "oneOf": [
@@ -277769,6 +277814,37 @@
                         "target_url": {
                           "type": "string"
                         },
+                        "delivery_batch_size": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "delivery_batch_wait_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 60000
+                        },
+                        "shared_rate_limit_queue_id": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 48,
+                              "example": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "shared_rate_reserve_percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "respect_retry_after": {
+                          "type": "boolean"
+                        },
                         "rate_limit_per_minute": {
                           "oneOf": [
                             {
@@ -278187,6 +278263,37 @@
                         },
                         "target_url": {
                           "type": "string"
+                        },
+                        "delivery_batch_size": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "delivery_batch_wait_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 60000
+                        },
+                        "shared_rate_limit_queue_id": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 48,
+                              "example": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "shared_rate_reserve_percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "respect_retry_after": {
+                          "type": "boolean"
                         },
                         "rate_limit_per_minute": {
                           "oneOf": [
@@ -278702,6 +278809,37 @@
                         },
                         "target_url": {
                           "type": "string"
+                        },
+                        "delivery_batch_size": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 100
+                        },
+                        "delivery_batch_wait_ms": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 60000
+                        },
+                        "shared_rate_limit_queue_id": {
+                          "oneOf": [
+                            {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 48,
+                              "example": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "shared_rate_reserve_percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 99
+                        },
+                        "respect_retry_after": {
+                          "type": "boolean"
                         },
                         "rate_limit_per_minute": {
                           "oneOf": [

@@ -239,10 +239,25 @@ message = client.messaging.emails.send(
     },
 )
 
-print(message.message_id)
+print(message.request_id)
 ```
 
 Use `from_` as the Python field name because Python reserves `from`. The SDK sends the wire field as `from`.
+
+### Submit multiple emails or Relay tasks
+
+```python
+results = client.messaging.emails.send_bulk(
+    {"to": recipients, "subject": "Appointment reminder", "text": reminder},
+    plan="business",
+    request_options={"idempotency_key": campaign_id},
+)
+receipts = client.relay.queues.enqueue_bulk(queue_id, {"tasks": tasks}, plan="business")
+```
+
+The sync and async clients return one response per request, in order. With the Business plan, the SDK splits 2,000 addresses into four requests of 500 when each request fits in 500 KiB. Without a plan or `batch_size`, it uses 50 addresses or 10 Relay tasks. Use `send` for Cc and Bcc.
+
+Save a separate idempotency key for each submission. If a request fails, retry the same input with the same key and settings within 24 hours. The SDK appends a colon and the request number, so leave space for that suffix within the 64-character limit.
 
 ## SCIM
 

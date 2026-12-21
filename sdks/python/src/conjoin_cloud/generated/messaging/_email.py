@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
+from conjoin_cloud._bulk import Plan, split_requests
 from conjoin_cloud._models import AsyncPage, Page
 from conjoin_cloud._multipart import MultipartBody
 from conjoin_cloud._request_options import RequestOptions
@@ -63,6 +64,29 @@ class MessagingEmailsResource:
             scopes=('messaging_profile_id',),
             accepts_idempotency_key=True,
         )
+
+    def send_bulk(
+        self,
+        data: MessagingEmailSendRequest,
+        *,
+        batch_size: int | None = None,
+        plan: Plan | None = None,
+        request_options: RequestOptions | Mapping[str, Any] | None = None,
+    ) -> list[MessagingEmailSendResponse]:
+        parts = split_requests(wire_names(data, _SEND_BODY_ALIASES),
+            'to', batch_size, plan, request_options)
+        results: list[MessagingEmailSendResponse] = []
+        for part, options in parts:
+            results.append(self._client.request(
+                'POST',
+                'messaging/email-messages/',
+                body=part,
+                cast_to=MessagingEmailSendResponse,
+                request_options=options,
+                scopes=('messaging_profile_id',),
+                accepts_idempotency_key=True,
+            ))
+        return results
 
     def list_messages_count(
         self,
@@ -144,6 +168,29 @@ class AsyncMessagingEmailsResource:
             scopes=('messaging_profile_id',),
             accepts_idempotency_key=True,
         )
+
+    async def send_bulk(
+        self,
+        data: MessagingEmailSendRequest,
+        *,
+        batch_size: int | None = None,
+        plan: Plan | None = None,
+        request_options: RequestOptions | Mapping[str, Any] | None = None,
+    ) -> list[MessagingEmailSendResponse]:
+        parts = split_requests(wire_names(data, _SEND_BODY_ALIASES),
+            'to', batch_size, plan, request_options)
+        results: list[MessagingEmailSendResponse] = []
+        for part, options in parts:
+            results.append(await self._client.request(
+                'POST',
+                'messaging/email-messages/',
+                body=part,
+                cast_to=MessagingEmailSendResponse,
+                request_options=options,
+                scopes=('messaging_profile_id',),
+                accepts_idempotency_key=True,
+            ))
+        return results
 
     async def list_messages_count(
         self,

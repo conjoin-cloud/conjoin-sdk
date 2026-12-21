@@ -6,22 +6,14 @@ import { conjoinSuccess } from './response-fixtures'
 const EMAIL_SEND_PATH = '/v1/messaging/email-messages/'
 const BOUNDARY = 'conjoinmultipartboundary'
 
-const emailMessageFixture = () => ({
-  accepts_replies: true,
-  body: 'Hello from contract tests',
-  conjoin_account_id: 'account_123',
-  conjoin_project_id: 'project_123',
-  date_created: '2026-05-16T00:00:00.000Z',
-  date_updated: '2026-05-16T01:00:00.000Z',
-  from: 'sender@example.com',
-  live_mode: false,
-  message_id: 'message_123',
-  profile_id: 'profile_123',
-  sent_at: '2026-05-16T00:00:00.000Z',
-  status: 'sent',
-  subject: 'Contract email',
-  type: 'email',
-})
+const emailSendReceipt = {
+  request_id: 'cnj_req_multipart',
+  status: 'accepted',
+  messages: [
+    { email: 'person@example.com', status: 'accepted' },
+    { email: 'other@example.com', status: 'accepted' },
+  ],
+}
 
 const buildMultipartBody = (parts: Array<[string, string]>): string => {
   const lines: string[] = []
@@ -68,7 +60,7 @@ describe('Conjoin contract server multipart validation', () => {
       handler: () => {
         wasHandlerCalled = true
 
-        return conjoinSuccess(emailMessageFixture(), { requestId: 'cnj_req_multipart' })
+        return conjoinSuccess(emailSendReceipt, { requestId: 'cnj_req_multipart' })
       },
     })
 

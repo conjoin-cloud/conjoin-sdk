@@ -82527,34 +82527,13 @@ export interface operations {
                     "application/json": {
                         response?: components["schemas"]["ApiSuccessResponseMeta"];
                         data?: {
-                            message_id: string;
-                            profile_id: string;
-                            conjoin_account_id: string;
-                            conjoin_project_id: string;
-                            live_mode: boolean;
-                            reference_id?: string | null;
-                            conversation_id?: string | null;
-                            parent_message_id?: string | null;
-                            type: string;
-                            from: string;
-                            subject: string;
-                            body: string;
-                            cc?: string[];
-                            bcc?: string[];
-                            reply_to?: string | null;
-                            attachments?: {
-                                [key: string]: unknown;
+                            request_id: string;
+                            conversation_id?: string;
+                            status?: string;
+                            messages: {
+                                email: string;
+                                status: string;
                             }[];
-                            tracking?: {
-                                [key: string]: unknown;
-                            };
-                            send_at?: string | null;
-                            sent_at: string;
-                            accepts_replies: boolean;
-                            status: string;
-                            date_created: string;
-                            date_updated: string;
-                            date_deleted?: string | null;
                         };
                     };
                 };
@@ -101819,6 +101798,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;
@@ -101942,6 +101926,11 @@ export interface operations {
                      * @example https://example.com
                      */
                     target_url: string;
+                    delivery_batch_size?: number;
+                    delivery_batch_wait_ms?: number;
+                    shared_rate_limit_queue_id?: string | null;
+                    shared_rate_reserve_percent?: number;
+                    respect_retry_after?: boolean;
                     rate_limit_per_minute?: number;
                     max_retries?: number;
                     /** @enum {string} */
@@ -102057,6 +102046,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;
@@ -102794,6 +102788,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;
@@ -102914,6 +102913,11 @@ export interface operations {
                      * @example https://example.com
                      */
                     target_url?: string;
+                    delivery_batch_size?: number;
+                    delivery_batch_wait_ms?: number;
+                    shared_rate_limit_queue_id?: string | null;
+                    shared_rate_reserve_percent?: number;
+                    respect_retry_after?: boolean;
                     rate_limit_per_minute?: number | null;
                     max_retries?: number;
                     /** @enum {string} */
@@ -103028,6 +103032,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;
@@ -103160,6 +103169,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;
@@ -103334,6 +103348,11 @@ export interface operations {
                             live_mode: boolean;
                             name: string;
                             target_url: string;
+                            delivery_batch_size?: number;
+                            delivery_batch_wait_ms?: number;
+                            shared_rate_limit_queue_id?: string | null;
+                            shared_rate_reserve_percent?: number;
+                            respect_retry_after?: boolean;
                             rate_limit_per_minute?: number | null;
                             max_retries?: number;
                             retry_backoff_strategy?: string | null;

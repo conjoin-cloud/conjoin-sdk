@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
+from conjoin_cloud._bulk import Plan, split_requests
 from conjoin_cloud._models import AsyncPage, Page
 from conjoin_cloud._request_options import RequestOptions
 from conjoin_cloud._url import encode_path_param
@@ -203,6 +204,29 @@ class RelayQueuesResource:
             request_options=request_options,
             accepts_idempotency_key=True,
         )
+
+    def enqueue_bulk(
+        self,
+        queue_id: str,
+        data: RelayQueuesBatchEnqueueTasksRequest,
+        *,
+        batch_size: int | None = None,
+        plan: Plan | None = None,
+        request_options: RequestOptions | Mapping[str, Any] | None = None,
+    ) -> list[RelayQueuesBatchEnqueueTasksResponse]:
+        parts = split_requests(data,
+            'tasks', batch_size, plan, request_options)
+        results: list[RelayQueuesBatchEnqueueTasksResponse] = []
+        for part, options in parts:
+            results.append(self._client.request(
+                'POST',
+                f'relay/queues/{encode_path_param(queue_id)}/enqueue-batch',
+                body=part,
+                cast_to=RelayQueuesBatchEnqueueTasksResponse,
+                request_options=options,
+                accepts_idempotency_key=True,
+            ))
+        return results
 
     def read_queue_tasks_count(
         self,
@@ -433,6 +457,29 @@ class AsyncRelayQueuesResource:
             request_options=request_options,
             accepts_idempotency_key=True,
         )
+
+    async def enqueue_bulk(
+        self,
+        queue_id: str,
+        data: RelayQueuesBatchEnqueueTasksRequest,
+        *,
+        batch_size: int | None = None,
+        plan: Plan | None = None,
+        request_options: RequestOptions | Mapping[str, Any] | None = None,
+    ) -> list[RelayQueuesBatchEnqueueTasksResponse]:
+        parts = split_requests(data,
+            'tasks', batch_size, plan, request_options)
+        results: list[RelayQueuesBatchEnqueueTasksResponse] = []
+        for part, options in parts:
+            results.append(await self._client.request(
+                'POST',
+                f'relay/queues/{encode_path_param(queue_id)}/enqueue-batch',
+                body=part,
+                cast_to=RelayQueuesBatchEnqueueTasksResponse,
+                request_options=options,
+                accepts_idempotency_key=True,
+            ))
+        return results
 
     async def read_queue_tasks_count(
         self,
