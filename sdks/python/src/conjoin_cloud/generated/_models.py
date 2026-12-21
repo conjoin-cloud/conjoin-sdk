@@ -6707,30 +6707,10 @@ class MessagingEmailReadMessageResponse(ConjoinModel):
 
 
 class MessagingEmailSendResponse(ConjoinModel):
-    accepts_replies: bool
-    attachments: Sequence[dict[str, Any]] | None = None
-    bcc: Sequence[str] | None = None
-    body: str
-    cc: Sequence[str] | None = None
-    conjoin_account_id: str
-    conjoin_project_id: str
     conversation_id: str | None = None
-    date_created: str
-    date_deleted: str | None = None
-    date_updated: str
-    from_: str = Field(..., alias='from')
-    live_mode: bool
-    message_id: str
-    parent_message_id: str | None = None
-    profile_id: str
-    reference_id: str | None = None
-    reply_to: str | None = None
-    send_at: str | None = None
-    sent_at: str
-    status: str
-    subject: str
-    tracking: dict[str, Any] | None = None
-    type: str
+    messages: Sequence[dict[str, Any]]
+    request_id: str
+    status: str | None = None
 
 
 class MessagingEmailSenderCreateResponse(ConjoinModel):
@@ -8764,6 +8744,8 @@ class RelayQueuesCreateQueueDefinitionResponse(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -8779,9 +8761,12 @@ class RelayQueuesCreateQueueDefinitionResponse(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -8802,6 +8787,8 @@ class RelayQueuesDeleteQueueDefinitionResponse(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -8817,9 +8804,12 @@ class RelayQueuesDeleteQueueDefinitionResponse(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -8861,6 +8851,8 @@ class RelayQueuesPauseQueueResponse(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -8876,9 +8868,12 @@ class RelayQueuesPauseQueueResponse(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -8930,6 +8925,8 @@ class RelayQueuesReadQueueDefinitionsItem(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -8945,9 +8942,12 @@ class RelayQueuesReadQueueDefinitionsItem(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -9014,6 +9014,8 @@ class RelayQueuesResumeQueueResponse(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -9029,9 +9031,12 @@ class RelayQueuesResumeQueueResponse(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -9052,6 +9057,8 @@ class RelayQueuesUpdateQueueDefinitionResponse(ConjoinModel):
     date_deleted: str | None = None
     date_updated: str
     default_delay_seconds: float | None = None
+    delivery_batch_size: int | None = None
+    delivery_batch_wait_ms: int | None = None
     description: str | None = None
     dlq_enabled: bool | None = None
     dlq_retention_days: float | None = None
@@ -9067,9 +9074,12 @@ class RelayQueuesUpdateQueueDefinitionResponse(ConjoinModel):
     queue_id: str
     rate_limit_per_minute: float | None = None
     reference_id: str | None = None
+    respect_retry_after: bool | None = None
     response_forward_fields: Sequence[str] | None = None
     retry_backoff_base_seconds: float | None = None
     retry_backoff_strategy: str | None = None
+    shared_rate_limit_queue_id: str | None = None
+    shared_rate_reserve_percent: int | None = None
     status: str
     status_batch_interval_seconds: float | None = None
     status_batch_max_size: float | None = None
@@ -14186,6 +14196,8 @@ class RelayQueuesCreateQueueDefinitionRequest(
     total=False,
 ):
     default_delay_seconds: int
+    delivery_batch_size: int
+    delivery_batch_wait_ms: int
     description: str
     dlq_enabled: bool
     dlq_retention_days: int
@@ -14197,9 +14209,12 @@ class RelayQueuesCreateQueueDefinitionRequest(
     priority: int
     rate_limit_per_minute: int
     reference_id: str
+    respect_retry_after: bool
     response_forward_fields: Sequence[str] | None
     retry_backoff_base_seconds: int
     retry_backoff_strategy: str
+    shared_rate_limit_queue_id: str | None
+    shared_rate_reserve_percent: int
     status_batch_interval_seconds: int
     status_batch_max_size: int
     status_broadcast_channel_id: str | None
@@ -14284,6 +14299,8 @@ class RelayQueuesReadQueueTasksQuery(TypedDict, total=False):
 
 class RelayQueuesUpdateQueueDefinitionRequest(TypedDict, total=False):
     default_delay_seconds: int
+    delivery_batch_size: int
+    delivery_batch_wait_ms: int
     description: str
     dlq_enabled: bool
     dlq_retention_days: int
@@ -14295,9 +14312,12 @@ class RelayQueuesUpdateQueueDefinitionRequest(TypedDict, total=False):
     on_success: Sequence[dict[str, Any]] | None
     priority: int
     rate_limit_per_minute: int | None
+    respect_retry_after: bool
     response_forward_fields: Sequence[str] | None
     retry_backoff_base_seconds: int
     retry_backoff_strategy: str
+    shared_rate_limit_queue_id: str | None
+    shared_rate_reserve_percent: int
     status_batch_interval_seconds: int
     status_batch_max_size: int
     status_broadcast_channel_id: str | None

@@ -4,6 +4,10 @@ from codegen.ir import Operation, ResourceGroup
 from codegen.naming import pluralize, strip_v1, to_snake
 from codegen.render_entries import MethodEntry, cast_expression, response_annotation
 
+BULK_RESOURCES = {
+    "MessagingEmailsResource": ("send", "send_bulk", "to"),
+    "RelayQueuesResource": ("batch_enqueue_tasks", "enqueue_bulk", "tasks"),
+}
 MAX_LINE_LENGTH = 100
 MULTIPART = "multipart/form-data"
 
@@ -26,6 +30,8 @@ def render_resource_module(
         "",
         *_runtime_imports(entries),
     ]
+    if resource_class_name(group, is_async=False) in BULK_RESOURCES:
+        lines.insert(5, "from conjoin_cloud._bulk import Plan, split_requests")
     model_names = _model_imports(entries)
     if model_names:
         lines.append(f"from {models_module} import (")
@@ -106,6 +112,40 @@ def _resource_class(
     for entry in entries:
         lines.append("")
         lines.extend(_method(entry, is_async=is_async))
+        bulk = BULK_RESOURCES.get(resource_class_name(group, is_async=False))
+        if bulk and entry.method_name == bulk[0]:
+            lines.extend(["", *_bulk_method(entry, bulk[1], bulk[2], is_async)])
+    return lines
+
+
+def _bulk_method(entry: MethodEntry, name: str, field: str, is_async: bool) -> list[str]:
+    annotation = response_annotation(entry, is_async=is_async)
+    lines = [f"    {'async ' if is_async else ''}def {name}(", "        self,"]
+    lines.extend(f"        {parameter}," for parameter in _method_parameters(entry))
+    body = f"wire_names(data, {_alias_name(entry, 'body')})" if _body_aliases(entry) else "data"
+    lines.extend(
+        [
+            "        *,",
+            "        batch_size: int | None = None,",
+            "        plan: Plan | None = None,",
+            "        request_options: RequestOptions | Mapping[str, Any] | None = None,",
+            f"    ) -> list[{annotation}]:",
+            f"        parts = split_requests({body},",
+            f"            '{field}', batch_size, plan, request_options)",
+            f"        results: list[{annotation}] = []",
+            "        for part, options in parts:",
+            f"            results.append({'await ' if is_async else ''}self._client.request(",
+            f"                {entry.operation.http_method!r},",
+        ]
+    )
+    lines.extend("    " + line for line in _path_lines(entry.operation))
+    for argument in _call_arguments(entry, is_async=is_async):
+        if argument.startswith("body="):
+            argument = "body=part"
+        elif argument == "request_options=request_options":
+            argument = "request_options=options"
+        lines.append(f"                {argument},")
+    lines.extend(["            ))", "        return results"])
     return lines
 
 

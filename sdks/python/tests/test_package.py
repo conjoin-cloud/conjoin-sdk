@@ -14,4 +14,4 @@ def test_version_matches_project_metadata() -> None:
 
 
 def test_default_api_version_is_current() -> None:
-    assert DEFAULT_API_VERSION == "2026-06-01"
+    assert DEFAULT_API_VERSION == "2026-03-31"

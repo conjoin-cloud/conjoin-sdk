@@ -199,6 +199,22 @@ await messaging.emails.send({
 })
 ```
 
+### Submit multiple emails or Relay tasks
+
+```ts
+import { createRelayQueues } from '@conjoin-cloud/sdk/relay'
+
+const results = await messaging.emails.sendBulk(
+  { to: recipients, subject: 'Appointment reminder', text: reminder },
+  { plan: 'business', idempotencyKey: campaignId },
+)
+const receipts = await createRelayQueues(conjoin).enqueueBulk(queueId, { tasks }, { plan: 'business' })
+```
+
+The SDK returns one response per request, in order. With the Business plan, it splits 2,000 addresses into four requests of 500 when each request fits in 500 KiB. Without a plan or `batchSize`, it uses 50 addresses or 10 Relay tasks. Use `send` for Cc and Bcc.
+
+Save a separate idempotency key for each submission. If a request fails, retry the same input with the same key and settings within 24 hours. The SDK appends a colon and the request number, so leave space for that suffix within the 64-character limit.
+
 The profiled messaging client exposes `emails`, `sms`, `multisend`, `contacts`, `conversations`, `templates`, `verifications`, `analytics`, `emailSenders`, `smsSenders`, `smsBrands`, `smsCampaigns`, `phoneNumbers`, and `profiles`.
 
 ## AI Chat

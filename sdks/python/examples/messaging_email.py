@@ -20,7 +20,7 @@ def main() -> None:
                 "text": "This message was sent with the Conjoin Python SDK.",
             },
         )
-        print(message.message_id)
+        print(message.request_id)
 
 
 if __name__ == "__main__":
