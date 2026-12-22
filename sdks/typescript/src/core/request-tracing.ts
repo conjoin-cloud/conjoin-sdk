@@ -98,8 +98,20 @@ const hasHeadersGetter = (headers: HeaderMapLike): headers is HeadersGetter => {
   return typeof (headers as { get?: unknown }).get === 'function'
 }
 
-const readHeadersGet = (headers: HeadersGetter): string | undefined => {
-  return headers.get(CONJOIN_REQUEST_ID_HEADER) ?? headers.get(CONJOIN_REQUEST_ID_HEADER.toLowerCase()) ?? undefined
+export const readHeader = (headers: HeaderMapLike, headerName: string): string | undefined => {
+  const lowerCaseName = headerName.toLowerCase()
+
+  if (hasHeadersGetter(headers)) {
+    return headers.get(headerName) ?? headers.get(lowerCaseName) ?? undefined
+  }
+
+  for (const [name, value] of Object.entries(headers)) {
+    if (name.toLowerCase() === lowerCaseName) {
+      return Array.isArray(value) ? value[0] : value
+    }
+  }
+
+  return undefined
 }
 
 export const getConjoinRequestIdFromHeaders = (headers?: HeaderMapLike | null): string | undefined => {
@@ -107,21 +119,7 @@ export const getConjoinRequestIdFromHeaders = (headers?: HeaderMapLike | null): 
     return undefined
   }
 
-  if (hasHeadersGetter(headers)) {
-    const value = readHeadersGet(headers)
+  const value = readHeader(headers, CONJOIN_REQUEST_ID_HEADER)
 
-    return isValidConjoinRequestId(value) ? value : undefined
-  }
-
-  for (const [name, value] of Object.entries(headers)) {
-    if (name.toLowerCase() !== CONJOIN_REQUEST_ID_HEADER.toLowerCase()) {
-      continue
-    }
-
-    const firstValue = Array.isArray(value) ? value[0] : value
-
-    return isValidConjoinRequestId(firstValue) ? firstValue : undefined
-  }
-
-  return undefined
+  return isValidConjoinRequestId(value) ? value : undefined
 }

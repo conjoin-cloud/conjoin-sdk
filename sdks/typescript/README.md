@@ -281,10 +281,10 @@ const verified = await verifyToken(token, {
 
 console.log(verified.accountId, verified.sessionId, verified.organizationId, verified.organizationRoles)
 
-const ok = verifyWebhook(rawBody, signatureHeader, webhookSecret)
+const ok = verifyWebhook(rawBody, request.headers, webhookSecret)
 ```
 
-The issuer is `https://{auth domain}/v1/auth/client`, and its keys are at `{issuer}/.well-known/jwks.json`. `verifyToken` uses `jose` with a remote JWKS cached per `jwksUrl`, and it accepts only the audience `conjoin-auth-session` unless you pass another `audience`, so it refuses an OpenID Connect ID token that a client presents as a session token. `verifyWebhook` checks a hex HMAC-SHA256 signature in constant time.
+The issuer is `https://{auth domain}/v1/auth/client`, and its keys are at `{issuer}/.well-known/jwks.json`. `verifyToken` uses `jose` with a remote JWKS cached per `jwksUrl`, and it accepts only the audience `conjoin-auth-session` unless you pass another `audience`, so it refuses an OpenID Connect ID token that a client presents as a session token. `verifyWebhook` checks the `webhook-id`, `webhook-timestamp`, and `webhook-signature` headers of the [Standard Webhooks](https://github.com/standard-webhooks/standard-webhooks) format in constant time, and it refuses a webhook whose timestamp is more than 5 minutes from your server's clock. Pass the raw request body, because parsed and re-serialised JSON can differ from the signed text. Pass both secrets as an array while you rotate a secret.
 
 ## Next.js App Router
 
